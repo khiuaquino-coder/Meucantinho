@@ -1,0 +1,31 @@
+MEU CANTINHO ♡ — ENTREGA COM EDIÇÕES DA CLAUDE
+
+ARQUIVOS
+- index.html: site completo, com as melhorias da versão enviada e as áreas Spotify e Supabase restauradas.
+- schema.sql: estrutura inicial da tabela e políticas RLS do Supabase.
+
+O QUE FUNCIONA NO HTML
+- Navegação entre Início, Estudos, Diário, Biblioteca, Spotify, Redes sociais, Compras e Configurações.
+- Tema claro/escuro.
+- Cronômetro, Pomodoro, matérias, metas e histórico de estudos.
+- Diário, humor, sonhos e fotos guardadas localmente no navegador.
+- Biblioteca com livros, filmes e séries, capas, notas, favoritos, status, edição e resenha mínima de 1.500 caracteres ao concluir.
+- Lista de compras, categorias, preços e orçamento.
+- Backup por exportação/importação JSON.
+
+AINDA NÃO ESTÁ IMPLEMENTADO
+- Os dados continuam no navegador (localStorage); ainda não sincronizam entre dispositivos.
+- A área Supabase permite guardar URL/chave pública, testar a ligação e solicitar link de login, mas não grava os dados do site na tabela remota.
+- Spotify é apenas a tela preparatória; OAuth e player ainda precisam ser desenvolvidos.
+- As fotos não são enviadas para armazenamento em nuvem.
+
+PRÓXIMOS PASSOS
+1. Abra index.html no Chrome/Edge e teste as páginas e funções. Faça um backup em Configurações > Exportar backup.
+2. Para publicar: crie uma conta no Netlify, entre em Add new site > Deploy manually e arraste a pasta desta entrega (ou extraia o ZIP e arraste a pasta). O index.html está na raiz.
+3. Para login privado: crie um projeto Supabase. No SQL Editor, execute schema.sql.
+4. Em Authentication > URL Configuration, configure o domínio do Netlify como Site URL e adicione o endereço de retorno permitido.
+5. Copie Project URL e a chave public/anon do Supabase para Configurações no site. NUNCA coloque service_role no HTML.
+6. Antes de usar dados pessoais, peça/implemente a próxima etapa: sincronização real do localStorage com public.user_data, testes de RLS e upload privado das fotos.
+7. Para Spotify, criar app no Spotify Developer Dashboard, cadastrar Redirect URI e implementar OAuth Authorization Code com PKCE. Não inserir client secret no navegador.
+
+IMPORTANTE: publicar o site na internet não o torna privado. Até que login e sincronização estejam completamente implementados e testados, não use o site para armazenar informações íntimas.
