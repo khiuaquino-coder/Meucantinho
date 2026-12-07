@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Cantinho ♡</title>
+<style>
+:root{--bg:#fbf6f4;--paper:#fff;--ink:#3f3342;--muted:#8a7b8c;--line:#efe3e6;--pink2:#fbe4ec;--lilac:#ece7f7;--accent:#e0628a;--ok:#3f8f65;--shadow:0 8px 28px #7a4e6015}
+[data-theme=dark]{--bg:#211d25;--paper:#2c262f;--ink:#f7edf3;--muted:#bcaeba;--line:#463b49;--pink2:#4d3545;--lilac:#3f3850;--accent:#f092b4;--ok:#8fc9a1;--shadow:0 8px 28px #0003}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+.side{background:var(--paper);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{font:25px Georgia,serif;margin:3px 8px 4px}
+.tag{color:var(--muted);font-size:12px;margin:0 8px 22px}
+.nav{display:flex;gap:11px;align-items:center;width:100%;padding:11px 12px;border:0;background:none;border-radius:13px;color:var(--muted);margin:3px 0;text-align:left}
+.nav:hover,.nav.active{background:var(--pink2);color:var(--ink)}
+.nav .ico{width:22px;text-align:center}
+.main{padding:30px clamp(18px,4vw,55px);max-width:1400px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}
+.eyebrow{color:var(--muted);font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
+.hello{font:clamp(27px,4vw,38px) Georgia,serif;margin:4px 0}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 14px}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.soft{background:var(--pink2);border-color:transparent}
+.btn.x{padding:4px 10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:1.25fr .75fr}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.card h2,.card h3{font:500 22px Georgia,serif;margin:0 0 12px}
+.card h3{font-size:18px}
+.statnum{font:30px Georgia,serif;margin:6px 0 0}
+.muted{color:var(--muted)}.small{font-size:12px}
+.pill{display:inline-flex;background:var(--pink2);padding:4px 9px;border-radius:30px;font-size:11px}
+.hero{background:linear-gradient(120deg,var(--pink2),var(--lilac));border:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.list{display:grid;gap:9px}
+.field{display:grid;gap:5px;margin:10px 0}
+.field label{font-size:12px;color:var(--muted)}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);outline:0}
+textarea{min-height:120px;resize:vertical}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.full{grid-column:1/-1}
+.timer{font:clamp(48px,9vw,76px) Georgia,serif;text-align:center;letter-spacing:2px;margin:10px 0}
+.center{text-align:center}.center .row{justify-content:center}
+.progress{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:6px 0}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:13px}
+.item.done{opacity:.55;text-decoration:line-through}
+.item small{display:block;color:var(--muted)}
+.item p{margin:4px 0 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:var(--paper);padding:8px 14px;border-radius:30px}
+.tab.active{background:var(--pink2);border-color:transparent}
+.cover{width:65px;height:90px;border-radius:8px;object-fit:cover;background:var(--lilac);flex-shrink:0}
+.libraryitem{align-items:flex-start}.libraryitem h3{margin:0 0 4px}
+.stars{color:#b88739;letter-spacing:2px}
+details summary{cursor:pointer;color:var(--accent);font-size:12px}
+.review{white-space:pre-wrap}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.charcount{font-size:12px;color:var(--muted);text-align:right}.charcount.ok{color:var(--ok)}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.social{padding:15px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.modalback{position:fixed;inset:0;background:#17121a88;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modalback.show{display:flex}
+body:not(.authenticated) .shell{visibility:hidden}\n#authModal{z-index:1000;background:var(--bg);padding:22px}
+#authModal .modal{width:min(480px,100%);max-height:calc(100vh - 44px);box-shadow:0 18px 60px #3f334233}
+#authModal .auth-note{background:var(--pink2);border-radius:12px;padding:10px 12px}
+.modal{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;width:min(600px,100%);max-height:90vh;overflow:auto}
+.checkline{display:flex;align-items:center;gap:9px}.checkline input{width:auto}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;margin-top:10px}
+.thumb{position:relative}.thumb img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.thumb button{position:absolute;top:4px;right:4px}
+#library .two{grid-template-columns:1fr}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:10px}
+.book{display:flex;flex-direction:column;gap:8px}
+.bcover{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,var(--lilac),var(--pink2));display:grid;place-items:center;box-shadow:var(--shadow)}
+.bcover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bcover .ph{font-size:38px;opacity:.6}
+.bcover .fav{position:absolute;top:6px;right:8px;color:#fff;text-shadow:0 1px 4px #0008;z-index:1}
+.binfo{display:grid;gap:4px;font-size:13px}
+.binfo select{padding:6px 8px;font-size:12px}
+.btns{display:flex;gap:6px}
+#libraryList{gap:22px}
+.cpreview img{width:90px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;margin-top:8px;display:block}
+.hero{background:linear-gradient(120deg,#fbe4ec,#f6e9dc 55%,#ece7f7);color:#3f3342}
+[data-theme=dark] .hero{background:linear-gradient(120deg,#4d3545,#3f3850);color:var(--ink)}
+.hero .muted{color:var(--muted)}.hero .pill{background:#ffffffaa;color:#3f3342}
+.btn.primary{box-shadow:none}
+.timer{color:var(--accent)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.footer{color:var(--muted);font-size:11px;text-align:center;margin:28px 0}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .side{height:auto;position:relative;padding:12px;border:0;border-bottom:1px solid var(--line)}
+ .tag{display:none}.navwrap{display:flex;overflow:auto;gap:5px}.nav{white-space:nowrap;padding:9px;width:auto}
+ .main{padding:22px 16px}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}
+}
+@media(max-width:520px){.formgrid{grid-template-columns:1fr}.socials{grid-template-columns:1fr 1fr}.card{padding:16px}}
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+  <div class="brand">Meu Cantinho <span style="color:var(--accent)">♡</span></div>
+  <p class="tag">um lugar só seu, no seu ritmo</p>
+  <nav class="navwrap" id="nav"></nav>
+</aside>
+
+<main class="main">
+<header class="top">
+  <div><div class="eyebrow" id="todayLabel"></div><h1 class="hello" id="pageTitle"></h1></div>
+  <div class="row" style="justify-content:flex-end"><button class="btn" id="themeBtn" aria-label="Alternar tema"></button><button class="btn" id="authBtn">Minha conta</button></div>
+</header>
+
+<!-- INÍCIO -->
+<section class="page active" id="home">
+  <div class="card hero"><span class="pill">SEU CANTINHO</span>
+    <h2 style="font-size:30px;margin-top:12px">Um dia de cada vez, no seu ritmo.</h2>
+    <p>Estude, guarde memórias, acompanhe suas histórias favoritas e celebre cada pequena conquista.</p>
+    <p class="muted small" id="homeDate"></p></div>
+  <div class="grid stats" style="margin-top:16px">
+    <div class="card"><div class="muted small">ESTUDO HOJE</div><div class="statnum" id="todayStudy"></div><div class="small muted" id="streak"></div></div>
+    <div class="card"><div class="muted small">SESSÕES</div><div class="statnum" id="sessionCount"></div><div class="small muted">registradas</div></div>
+    <div class="card"><div class="muted small">NA BIBLIOTECA</div><div class="statnum" id="libraryCount"></div><div class="small muted">histórias guardadas</div></div>
+    <div class="card"><div class="muted small">COMPRAS</div><div class="statnum" id="shoppingCount"></div><div class="small muted">itens pendentes</div></div>
+  </div>
+  <div class="grid two">
+    <div class="card"><h2>Meu foco ✧</h2>
+      <div class="row"><span class="small muted">Meta diária</span><span class="small" id="dayLabel"></span></div><div class="progress"><span id="dayBar"></span></div>
+      <div class="row" style="margin-top:10px"><span class="small muted">Meta semanal (7 dias)</span><span class="small" id="weekLabel"></span></div><div class="progress"><span id="weekBar"></span></div>
+      <button class="btn soft" style="margin-top:12px" data-act="go" data-page="study">Ir para estudos →</button></div>
+    <div class="card"><h2>Um lembrete gentil</h2><p>Escolha uma coisa para fazer agora e comece por ela. Cada passo conta. ♡</p><span class="pill">um passo de cada vez</span></div>
+  </div>
+</section>
+
+<!-- ESTUDOS -->
+<section class="page" id="study">
+  <div class="grid two">
+    <div class="card">
+      <div class="row"><h2>Seu cantinho de foco</h2><span class="pill">⏳ cronômetro</span></div>
+      <div class="field"><label for="studySubject">Matéria / disciplina</label><select id="studySubject"></select></div>
+      <div class="center"><div class="muted small" id="timerMode"></div><div class="timer" id="timer">00:00:00</div>
+        <div class="row"><button class="btn primary" id="startTimer">Começar</button><button class="btn" id="pauseTimer">Pausar</button><button class="btn" id="finishTimer">Finalizar</button></div></div>
+      <hr><h3>Pomodoro</h3>
+      <p class="muted small">25 min de foco, depois 5 min de pausa. A sessão de foco é salva automaticamente.</p>
+      <button class="btn soft" id="pomodoroBtn">Iniciar Pomodoro</button>
+    </div>
+    <div class="card"><h2>Metas de estudo</h2>
+      <div class="field"><label for="dailyGoal">Meta diária (minutos)</label><input id="dailyGoal" type="number" min="1"></div>
+      <div class="field"><label for="weeklyGoal">Meta semanal (horas)</label><input id="weeklyGoal" type="number" min="1"></div>
+      <button class="btn primary" id="saveGoals">Salvar metas</button><hr>
+      <h3>Matérias</h3>
+      <div class="row" style="flex-wrap:nowrap"><input id="newSubject" placeholder="Nova matéria" maxlength="60"><button class="btn" id="addSubject">Adicionar</button></div>
+            <div class="list" id="subjectList" style="margin-top:12px"></div></div>
+  </div>
+  <div class="card"><h2>Histórico de estudos</h2><div class="list" id="studyHistory"></div></div>
+</section>
+
+<!-- DIÁRIO -->
+<section class="page" id="diary">
+  <div class="grid two">
+    <div class="card"><h2>Como você está hoje?</h2><p class="muted small">Não existe resposta certa. Este espaço é seu.</p>
+      <div class="field"><label for="mood">Humor</label><select id="mood"><option>Radiante ☀️</option><option>Feliz 🌷</option><option>Tranquila ☁️</option><option>Ansiosa 🫧</option><option>Cansada 🌙</option><option>Triste 🌧️</option><option>Confusa 🪐</option></select></div>
+      <div class="field"><label for="reflection">Uma pergunta para refletir</label><select id="reflection"><option>Do que eu preciso hoje?</option><option>O que me fez sorrir?</option><option>O que aprendi sobre mim?</option><option>O que quero deixar ir?</option><option>Qual pequeno passo posso dar amanhã?</option></select></div>
+      <div class="field"><label for="diaryText">O que está passando pela sua cabeça?</label><textarea id="diaryText" placeholder="Escreva sem medo de julgamento..."></textarea></div>
+      <button class="btn primary" id="saveDiary">Guardar no diário ♡</button></div>
+    <div class="card"><h2>Meus sonhos & metas</h2>
+      <div class="row" style="flex-wrap:nowrap"><input id="dreamInput" placeholder="Um sonho que quero cultivar..." maxlength="160"><button class="btn soft" id="addDream">Adicionar</button></div>
+      <div class="list" id="dreamList" style="margin-top:14px"></div><hr>
+      <h3>Memórias em fotos</h3><input type="file" id="memoryPhoto" accept="image/*">
+      <p class="small muted">As fotos são reduzidas e salvas neste navegador.</p><div class="thumbs" id="photos"></div></div>
+  </div>
+  <div class="card"><h2>Meu calendário de memórias</h2><div class="list" id="diaryEntries"></div></div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section class="page" id="library">
+  <div class="row" style="margin-bottom:14px"><div><h2 style="font:26px Georgia,serif;margin:0">Minha biblioteca ♡</h2><p class="muted small" style="margin:0">Cada história merece um lugar especial.</p></div><button class="btn primary" id="addLibrary">＋ Adicionar registro</button></div>
+  <div class="tabs" id="libraryTabs"><button class="tab active" data-kind="book">Livros</button><button class="tab" data-kind="movie">Filmes</button><button class="tab" data-kind="series">Séries</button></div>
+    <div class="card"><h2 id="libHeading"></h2>
+      <div class="field"><input id="libSearch" type="search" placeholder="Buscar por título, autor ou gênero..."></div>
+      <div class="list" id="libraryList"></div></div>
+  <div class="grid stats" style="margin-top:16px">
+    <div class="card"><div class="muted small">REGISTROS</div><div class="statnum" id="libTotal"></div></div>
+    <div class="card"><div class="muted small">FAVORITOS</div><div class="statnum" id="libFav"></div></div>
+    <div class="card"><div class="muted small">MÉDIA DAS NOTAS</div><div class="statnum" id="libAvg"></div></div>
+    <div class="card"><div class="muted small">CONCLUÍDOS</div><div class="statnum" id="libDone"></div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>Minha coleção</h2><p class="muted small">Guarde o que você <b>quer ler/assistir</b>, o que está <b>lendo/assistindo</b> e o que já <b>concluiu</b>. Mude o status direto no cartão. Para marcar como concluído, escreva a resenha (mínimo de 1.500 caracteres).</p><span class="pill">✎ resenha só ao concluir</span>
+      <p class="small muted" style="margin-top:14px">Dica: escreva sobre o que sentiu, personagens, temas, cenas favoritas e o que a história deixou em você.</p></div>
+</section>
+
+
+<!-- SPOTIFY -->
+<section class="page" id="spotify">
+  <div class="card hero"><span class="pill">SUA TRILHA SONORA</span>
+    <h2 style="font-size:30px;margin-top:12px">Música que acompanha seus dias ♫</h2>
+    <p>Conecte sua conta Spotify para explorar recursos autorizados como perfil, playlists e dados de reprodução. A disponibilidade depende das permissões aprovadas pelo Spotify.</p>
+    <button class="btn primary" id="spotifyConnect">Conectar Spotify</button></div>
+  <div class="grid two" style="margin-top:16px">
+    <div class="card"><h2>Seu espaço musical</h2><p class="muted small">Depois da integração, suas playlists e artistas poderão aparecer aqui.</p><div class="empty">Spotify ainda não conectado</div></div>
+    <div class="card"><h2>O que poderá ser integrado</h2><ul class="muted"><li>Perfil e playlists autorizadas</li><li>Artistas e faixas disponíveis pela API</li><li>Histórico e estatísticas quando permitidos</li><li>Player ou controles, conforme elegibilidade</li></ul></div>
+  </div>
+</section>
+
+<!-- REDES -->
+<section class="page" id="social">
+  <div class="card"><h2>Minhas redes pelo mesmo cantinho</h2><p class="muted small">Adicione os endereços dos seus perfis. Os atalhos abrem em outra aba.</p>
+    <div class="formgrid" id="socialFields"></div><button class="btn primary" id="saveSocial">Salvar meus links</button></div>
+  <div class="card" style="margin-top:16px"><h2>Seus atalhos</h2><div class="socials" id="socialLinks"></div></div>
+</section>
+
+<!-- COMPRAS -->
+<section class="page" id="shopping">
+  <div class="grid two">
+    <div class="card"><h2>Minha lista de compras</h2>
+      <div class="field"><label for="shopName">O que você precisa?</label><input id="shopName" placeholder="Ex.: caderno, frutas..." maxlength="120"></div>
+      <div class="formgrid">
+        <div class="field"><label for="shopCategory">Categoria</label><select id="shopCategory"><option>Mercado</option><option>Estudos</option><option>Beleza e autocuidado</option><option>Casa</option><option>Roupas</option><option>Outros</option></select></div>
+        <div class="field"><label for="shopPrice">Preço estimado (R$)</label><input id="shopPrice" type="number" min="0" step=".01" placeholder="0,00"></div></div>
+      <button class="btn primary" id="addShop">Adicionar à lista</button><hr>
+      <div class="field"><label for="shopBudget">Orçamento disponível (R$)</label><input id="shopBudget" type="number" min="0" step=".01" placeholder="Defina seu limite"></div>
+      <button class="btn soft" id="saveBudget">Salvar orçamento</button></div>
+    <div class="card"><h2>Resumo</h2><div class="statnum" id="shopTotal"></div><p class="muted small">Total estimado dos itens pendentes</p>
+      <div class="progress"><span id="budgetBar"></span></div><p class="small muted" id="budgetText"></p></div>
+  </div>
+  <div class="card"><div class="row"><h2 style="margin:0">Itens da lista</h2><button class="btn" id="clearBought">Remover comprados</button></div><div class="list" id="shopList" style="margin-top:12px"></div></div>
+</section>
+
+<!-- CONFIGURAÇÕES -->
+<section class="page" id="settings">
+  <div class="card"><h2>Configurações</h2>
+    <button class="btn" id="themeBtn2">Alternar modo claro / escuro</button><hr>
+
+    <hr><h3>Conta e sincronização</h3>
+    <p class="muted small">Entre com seu e-mail para manter seus estudos, diário, biblioteca e listas sincronizados entre seus dispositivos.</p>
+    <div class="field"><label for="supabaseUrl">URL do projeto Supabase</label><input id="supabaseUrl" type="url" placeholder="https://seu-projeto.supabase.co"></div>
+    <div class="field"><label for="supabaseKey">Chave pública / anon (nunca use service_role)</label><input id="supabaseKey" type="password" placeholder="Cole aqui a chave pública"></div>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="saveSupabase">Salvar configuração</button><button class="btn" id="connectSupabase">Testar conexão</button></div>
+    <p class="small muted" id="supabaseStatus">Ainda não configurado.</p>
+    <h3>Seus dados</h3>
+    <p class="muted small">Se estiver conectada, seus registros são sincronizados com sua conta. Você também pode exportar um backup pessoal.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="exportData">Exportar backup (JSON)</button><button class="btn" id="importDataBtn">Importar backup</button><input type="file" id="importData" accept="application/json" hidden></div>
+    <hr><button class="btn" id="resetData" style="color:#c0505f">Apagar todos os dados</button></div>
+</section>
+
+<div class="footer">feito para florescer no seu próprio tempo · Meu Cantinho ♡</div>
+</main>
+</div>
+
+<div class="modalback" id="libraryModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="row"><h2 id="modalTitle" style="margin:0">Adicionar à biblioteca</h2><button class="btn x" data-act="closeModal" aria-label="Fechar">✕</button></div>
+  <form id="libraryForm"><div class="formgrid">
+    <div class="field"><label for="entryTitle">Título</label><input id="entryTitle" required maxlength="160"></div>
+    <div class="field"><label for="entryCreator">Autor / diretor / criador</label><input id="entryCreator" maxlength="160"></div>
+    <div class="field"><label for="entryGenre">Gênero</label><input id="entryGenre" placeholder="Fantasia, drama..."></div>
+    <div class="field"><label for="entryStatus">Status</label><select id="entryStatus"></select></div>
+    <div class="field"><label for="entryDate">Data</label><input id="entryDate" type="date"></div>
+    <div class="field"><label for="entryRating">Nota (0 a 10)</label><input id="entryRating" type="number" min="0" max="10" step=".5" placeholder="opcional"></div>
+    <div class="field full"><label for="entryCoverFile">Capa (opcional)</label><input id="entryCoverFile" type="file" accept="image/*">
+      <input id="entryCover" type="url" placeholder="…ou cole o link de uma imagem (https://...)">
+      <div class="cpreview" id="coverPreview"></div><button type="button" class="btn x hidden" id="removeCover" style="justify-self:start">Remover capa</button></div>
+    <div class="field full"><label for="entryReview">Sua resenha</label><textarea id="entryReview" placeholder="Conte sua experiência com essa história..."></textarea><div class="charcount" id="reviewCount"></div></div>
+    <div class="field full"><label class="checkline"><input id="entryFavorite" type="checkbox"> Marcar como favorito ♡</label></div>
+  </div>
+  <div class="row"><span class="small muted">A resenha só é obrigatória ao marcar como concluído.</span><button class="btn primary" id="saveLibraryEntry" type="submit" disabled>Salvar na biblioteca</button></div></form>
+</div></div>
+
+
+<div class="modalback show" id="authModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <h2 id="authTitle" style="margin:0 0 10px">Bem-vinda ao seu cantinho ♡</h2>
+  <p class="muted small">Entre com seu e-mail e senha para desbloquear seu espaço pessoal.</p>
+  <p class="auth-note small">Esta página fica protegida até o login. Sua sessão termina quando esta aba for fechada.</p>
+
+  <div class="field">
+    <label for="authEmail">Seu e-mail</label>
+    <input id="authEmail" type="email" autocomplete="username" placeholder="voce@email.com">
+  </div>
+
+  <div class="field">
+    <label for="authPassword">Sua senha</label>
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+  </div>
+
+  <button class="btn primary" id="signInPassword">Entrar com senha</button>
+  <button class="btn" id="signUpPassword">Criar conta</button>
+  <button class="btn soft" id="resetPassword">Esqueci / preciso criar minha senha</button>
+  <button class="btn" id="setPassword">Salvar minha nova senha</button>
+
+  <p class="small muted" id="authMessage">Se você já tinha uma conta, use o mesmo e-mail e clique em “Esqueci / preciso criar minha senha”. ♡</p>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const KEY = 'meuCantinho.v1', MIN_REVIEW = 1500, FOCUS = 25 * 60, BREAK = 5 * 60, TITLE = 'Meu Cantinho ♡';
+const PAGES = {
+  home: ['⌂', 'Início', 'Bom ter você aqui ♡'], study: ['✎', 'Estudos', 'Seu espaço de estudos'],
+  diary: ['♡', 'Diário', 'Meu diário pessoal'], library: ['▤', 'Biblioteca', 'Minha biblioteca'],
+  spotify: ['♫', 'Spotify', 'Minha trilha sonora'], social: ['◎', 'Redes sociais', 'Minhas redes sociais'], shopping: ['♧', 'Compras', 'Lista de compras'],
+  settings: ['⚙', 'Configurações', 'Configurações']
+};
+const SOCIALS = [['instagram', 'Instagram', '◎'], ['pinterest', 'Pinterest', 'P'], ['tiktok', 'TikTok', '♪'], ['youtube', 'YouTube', '▶'], ['other', 'Outra rede', '＋']];
+const defaults = () => ({
+  sessions: [], subjects: [], diary: [], dreams: [], photos: [], library: [], shopping: [], social: {},
+  dailyGoal: 60, weeklyGoal: 10, budget: 0, theme: null,
+  timer: { running: false, startedAt: 0, elapsed: 0, mode: 'free', phase: 'focus', subject: '' }
+});
+let data = defaults(), currentKind = 'book';
+
+/* ---------- utilidades ---------- */
+const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const pad = n => String(n).padStart(2, '0');
+const fmt = s => `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s % 3600 / 60))}:${pad(s % 60)}`;
+const mins = sec => { const m = Math.round(sec / 60); return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}min` : `${m} min`; };
+const dateKey = (d = new Date()) => d.toLocaleDateString('sv-SE');
+const prettyDate = k => new Date(k + 'T12:00').toLocaleDateString('pt-BR');
+const pct = (a, b) => b ? Math.min(100, Math.round(a / b * 100)) : 0;
+const normUrl = u => { u = u.trim(); if (!u) return ''; try { const x = new URL(/^https?:\/\//i.test(u) ? u : 'https://' + u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- armazenamento e sincronização na nuvem ---------- */
+let supabaseClient = null;
+let signedInUser = null;
+let cloudSaveTimer = null;
+let applyingCloudData = false;
+let cloudWriteInProgress = false;
+const DEFAULT_SUPABASE_URL = 'https://xilajnrdazyefgfmqgtk.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_TVGlyxFQNecEkgvR1bwiXw_J541MMoa';
+
+function userDataKey(userId = signedInUser?.id) {
+  return userId ? `${KEY}.${userId}` : null;
+}
+function readStoredData(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    const base = defaults();
+    for (const k in base) {
+      if (saved[k] !== undefined && typeof saved[k] === typeof base[k] &&
+          Array.isArray(saved[k]) === Array.isArray(base[k])) base[k] = saved[k];
+    }
+    base.timer = { ...defaults().timer, ...(saved.timer || {}) };
+    return base;
+  } catch {
+    return defaults();
+  }
+}
+function loadForUser(userId) {
+  const scopedKey = userDataKey(userId);
+  if (localStorage.getItem(scopedKey) !== null) {
+    data = readStoredData(scopedKey);
+    return;
+  }
+  // Migra os dados antigos do navegador apenas para a primeira conta que entrar.
+  if (localStorage.getItem(KEY) !== null) {
+    data = readStoredData(KEY);
+    localStorage.setItem(scopedKey, JSON.stringify(data));
+    localStorage.removeItem(KEY);
+    return;
+  }
+  data = defaults();
+}
+function saveLocal(savedAt = new Date().toISOString()) {
+  const key = userDataKey();
+  if (!key) return false;
+  try {
+    localStorage.setItem(key, JSON.stringify(data));
+    localStorage.setItem(key + '.updatedAt', savedAt);
+    return true;
+  } catch {
+    toast('Não foi possível salvar: o armazenamento do navegador está cheio.');
+    return false;
+  }
+}
+async function flushCloudSave() {
+  if (!supabaseClient || !signedInUser || applyingCloudData || cloudWriteInProgress) return;
+  cloudWriteInProgress = true;
+  try {
+    const userId = signedInUser.id;
+    const payload = JSON.parse(JSON.stringify(data));
+    const { error } = await supabaseClient.from('user_data').upsert({
+      user_id: userId,
+      payload,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (error) throw error;
+    setAccountStatus('Dados sincronizados na nuvem ♡');
+  } catch (err) {
+    setAccountStatus('Erro ao sincronizar: ' + (err.message || 'verifique a tabela e as políticas RLS.'));
+  } finally {
+    cloudWriteInProgress = false;
+  }
+}
+function scheduleCloudSave() {
+  if (!supabaseClient || !signedInUser || applyingCloudData) return;
+  clearTimeout(cloudSaveTimer);
+  cloudSaveTimer = setTimeout(() => { flushCloudSave(); }, 350);
+}
+function setAccountStatus(message) {
+  if ($('supabaseStatus')) $('supabaseStatus').textContent = message;
+  if ($('authMessage') && message) $('authMessage').textContent = message;
+}
+function save() {
+  if (!signedInUser) return false;
+  const ok = saveLocal();
+  if (ok) scheduleCloudSave();
+  return ok;
+}
+function commit() { save(); renderHome(); }
+
+/* ---------- navegação ---------- */
+function go(page) {
+  if (!PAGES[page]) page = 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === page));
+  document.querySelectorAll('.nav').forEach(n => n.classList.toggle('active', n.dataset.page === page));
+  $('pageTitle').textContent = PAGES[page][2];
+  if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
+  window.scrollTo(0, 0);
+}
+$('nav').innerHTML = Object.entries(PAGES).map(([id, p]) => `<button class="nav" data-act="go" data-page="${id}"><span class="ico">${p[0]}</span>${p[1]}</button>`).join('');
+
+/* ---------- tema ---------- */
+function applyTheme() {
+  const dark = data.theme ? data.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  $('themeBtn').textContent = dark ? '☀ Claro' : '☾ Escuro';
+}
+function toggleTheme() { data.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; applyTheme(); save(); }
+$('themeBtn').onclick = $('themeBtn2').onclick = toggleTheme;
+
+/* ---------- início ---------- */
+function studiedOn(days) {
+  const from = new Date(); from.setDate(from.getDate() - days + 1);
+  const k = dateKey(from);
+  return data.sessions.filter(s => s.date >= k).reduce((a, s) => a + s.seconds, 0);
+}
+function streak() {
+  const days = new Set(data.sessions.map(s => s.date)); let n = 0; const d = new Date();
+  if (!days.has(dateKey(d))) d.setDate(d.getDate() - 1);
+  while (days.has(dateKey(d))) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function renderHome() {
+  const today = studiedOn(1), week = studiedOn(7), s = streak();
+  $('todayStudy').textContent = mins(today);
+  $('streak').textContent = s ? `🔥 ${s} ${s > 1 ? 'dias seguidos' : 'dia'}` : 'cada minuto conta';
+  $('sessionCount').textContent = data.sessions.length;
+  $('libraryCount').textContent = data.library.length;
+  $('shoppingCount').textContent = data.shopping.filter(x => !x.done).length;
+  const dp = pct(today, data.dailyGoal * 60), wp = pct(week, data.weeklyGoal * 3600);
+  $('dayLabel').textContent = `${mins(today)} de ${data.dailyGoal} min · ${dp}%`; $('dayBar').style.width = dp + '%';
+  $('weekLabel').textContent = `${mins(week)} de ${data.weeklyGoal} h · ${wp}%`; $('weekBar').style.width = wp + '%';
+}
+
+/* ---------- estudos: cronômetro e pomodoro ---------- */
+const elapsedNow = () => { const t = data.timer; return t.elapsed + (t.running ? Math.floor((Date.now() - t.startedAt) / 1000) : 0); };
+function addSession(seconds, subject) {
+  if (seconds < 5) return toast('Sessão muito curtinha para registrar.');
+  data.sessions.push({ id: crypto.randomUUID(), date: dateKey(), seconds: Math.floor(seconds), subject: subject || '' });
+  save();
+  renderHistory();
+  renderHome();
+  flushCloudSave();
+}
+function resetTimer() { data.timer = defaults().timer; save(); renderTimer(); renderHome(); flushCloudSave(); }
+function checkpointTimer(pause = false) {
+  const t = data.timer;
+  if (!t.running) return;
+  t.elapsed = elapsedNow();
+  t.startedAt = pause ? 0 : Date.now();
+  if (pause) t.running = false;
+  save();
+  renderTimer();
+}
+function renderTimer() {
+  const t = data.timer, pomo = t.mode === 'pomodoro', target = t.phase === 'focus' ? FOCUS : BREAK, e = elapsedNow();
+  $('timer').textContent = fmt(pomo ? Math.max(0, target - e) : e);
+  $('timerMode').textContent = pomo ? (t.phase === 'focus' ? 'POMODORO · FOCO' : 'POMODORO · PAUSA ☕') : 'CRONÔMETRO LIVRE';
+  $('startTimer').disabled = t.running; $('pauseTimer').disabled = !t.running;
+  $('finishTimer').disabled = !t.running && e === 0;
+  $('studySubject').disabled = t.running || e > 0;
+  document.title = t.running ? `${$('timer').textContent} · ${TITLE}` : TITLE;
+}
+function tick() {
+  const t = data.timer;
+  if (t.mode === 'pomodoro' && t.running) {
+    const target = t.phase === 'focus' ? FOCUS : BREAK;
+    if (elapsedNow() >= target) {
+      if (t.phase === 'focus') { addSession(FOCUS, t.subject); t.phase = 'break'; t.elapsed = 0; t.startedAt = Date.now(); save(); renderHome(); toast('Foco concluído! Hora de respirar. ♡'); }
+      else { toast('Pausa terminada. Pronta para outra rodada? ♡'); resetTimer(); return; }
+    }
+  }
+  renderTimer();
+}
+$('startTimer').onclick = () => {
+  const t = data.timer; if (t.running) return;
+  if (!elapsedNow()) t.subject = $('studySubject').value;
+  t.running = true; t.startedAt = Date.now(); save(); tick();
+};
+$('pauseTimer').onclick = () => { const t = data.timer; t.elapsed = elapsedNow(); t.running = false; save(); tick(); };
+$('finishTimer').onclick = () => {
+  const t = data.timer; if (!(t.mode === 'pomodoro' && t.phase === 'break')) addSession(elapsedNow(), t.subject);
+  resetTimer(); toast('Sessão salva. Você está indo muito bem! ♡');
+};
+$('pomodoroBtn').onclick = () => {
+  if (elapsedNow() > 0 && !confirm('Isso descarta o cronômetro atual. Continuar?')) return;
+  data.timer = { ...defaults().timer, mode: 'pomodoro', subject: $('studySubject').value, running: true, startedAt: Date.now() };
+  save(); tick();
+};
+function renderSubjects() {
+  const sel = $('studySubject'), val = data.timer.running || data.timer.elapsed ? data.timer.subject : sel.value;
+  sel.innerHTML = '<option value="">Estudo livre</option>' + data.subjects.map(s => `<option>${safe(s)}</option>`).join('');
+  sel.value = val;
+  $('subjectList').innerHTML = data.subjects.map((s, i) => `<div class="item"><span>${safe(s)}</span><button class="btn x" data-act="delSub" data-i="${i}" aria-label="Remover">×</button></div>`).join('') || '<div class="empty">Adicione sua primeira matéria.</div>';
+}
+function renderHistory() {
+  $('studyHistory').innerHTML = [...data.sessions].reverse().slice(0, 50).map(s => `<div class="item"><div><strong>${safe(s.subject || 'Estudo livre')}</strong><small>${prettyDate(s.date)} · ${mins(s.seconds)}</small></div><button class="btn x" data-act="delSession" data-id="${safe(s.id)}" aria-label="Remover">×</button></div>`).join('') || '<div class="empty">Suas sessões concluídas aparecerão aqui.</div>';
+}
+$('addSubject').onclick = () => {
+  const s = $('newSubject').value.trim();
+  if (!s) return;
+  if (data.subjects.includes(s)) return toast('Essa matéria já existe.');
+  data.subjects.push(s); $('newSubject').value = ''; commit(); renderSubjects();
+};
+$('newSubject').onkeydown = e => { if (e.key === 'Enter') $('addSubject').click(); };
+$('saveGoals').onclick = () => {
+  data.dailyGoal = Math.max(1, +$('dailyGoal').value || 60); data.weeklyGoal = Math.max(1, +$('weeklyGoal').value || 10);
+  commit(); toast('Metas atualizadas ♡');
+};
+
+/* ---------- diário ---------- */
+function renderDiary() {
+  $('dreamList').innerHTML = data.dreams.map((d, i) => `<div class="item"><span>${safe(d)}</span><button class="btn x" data-act="delDream" data-i="${i}" aria-label="Remover">×</button></div>`).join('') || '<div class="empty">Seus sonhos começam aqui.</div>';
+  $('photos').innerHTML = data.photos.map((p, i) => `<div class="thumb"><img src="${safe(p.src)}" alt="Memória de ${prettyDate(p.date)}"><button class="btn x" data-act="delPhoto" data-i="${i}" aria-label="Remover foto">×</button></div>`).join('');
+  $('diaryEntries').innerHTML = [...data.diary].map((d, i) => ({ d, i })).reverse().map(({ d, i }) => `<div class="item"><div><strong>${prettyDate(d.date)} · ${safe(d.mood)}</strong><small>${safe(d.reflection)}</small><p class="review">${safe(d.text)}</p></div><button class="btn x" data-act="delDiary" data-i="${i}" aria-label="Remover">×</button></div>`).join('') || '<div class="empty">Seus registros aparecerão aqui.</div>';
+}
+$('saveDiary').onclick = () => {
+  const text = $('diaryText').value.trim();
+  if (!text) return toast('Escreva um pouquinho antes de guardar.');
+  data.diary.push({ date: dateKey(), mood: $('mood').value, reflection: $('reflection').value, text });
+  $('diaryText').value = ''; commit(); renderDiary(); toast('Sua memória foi guardada ♡');
+};
+$('addDream').onclick = () => { const v = $('dreamInput').value.trim(); if (v) { data.dreams.push(v); $('dreamInput').value = ''; commit(); renderDiary(); } };
+$('dreamInput').onkeydown = e => { if (e.key === 'Enter') $('addDream').click(); };
+$('memoryPhoto').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+   const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const r = Math.min(1, 800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    data.photos.push({ date: dateKey(), src: c.toDataURL('image/jpeg', .7) });
+    if (save()) { renderDiary(); toast('Foto guardada ♡'); } else data.photos.pop();
+  };
+  img.onerror = () => toast('Não consegui abrir essa imagem.');
+  img.src = url;
+};
+
+/* ---------- biblioteca ---------- */
+const kindInfo = {
+  book:   { title: 'Livros que fazem parte de mim', ph: '📖', st: ['Quero ler', 'Lendo', 'Concluído'] },
+  movie:  { title: 'Filmes que marcaram minha história', ph: '🎬', st: ['Quero assistir', 'Assistindo', 'Concluído'] },
+  series: { title: 'Séries que acompanho', ph: '📺', st: ['Quero assistir', 'Assistindo', 'Concluído'] }
+};
+const statuses = k => kindInfo[k].st;
+const stageOf = e => e.status === 'Concluído' ? 2 : /^Quero/.test(e.status) ? 0 : 1;
+const coverOf = c => !c ? '' : c.startsWith('data:image/') ? c : normUrl(c);
+let editingId = null, pendingCover = '';
+
+function bookCard(e) {
+  const src = coverOf(e.cover), st = Math.round((e.rating || 0) / 2);
+  const stars = e.rating == null ? '' : `<div class="stars">${'★'.repeat(st)}${'☆'.repeat(5 - st)} <span class="muted">${e.rating}/10</span></div>`;
+  const opts = statuses(e.kind).map(x => `<option${x === e.status ? ' selected' : ''}>${x}</option>`).join('');
+  return `<article class="book"><div class="bcover"><span class="ph">${kindInfo[e.kind].ph}</span>${src ? `<img src="${safe(src)}" referrerpolicy="no-referrer" onerror="this.remove()" alt="Capa de ${safe(e.title)}">` : ''}${e.favorite ? '<span class="fav">♥</span>' : ''}</div>
+  <div class="binfo"><strong>${safe(e.title)}</strong><span class="muted small">${safe([e.creator, e.genre].filter(Boolean).join(' · '))}</span>${stars}
+  <select data-status="${safe(e.id)}" aria-label="Status">${opts}</select>
+  <div class="btns"><button class="btn x" data-act="favEntry" data-id="${safe(e.id)}" aria-label="Favoritar">${e.favorite ? '♥' : '♡'}</button><button class="btn x" data-act="editEntry" data-id="${safe(e.id)}">Editar</button><button class="btn x" data-act="delEntry" data-id="${safe(e.id)}" aria-label="Excluir">×</button></div>
+  ${e.review ? `<details><summary>Resenha</summary><p class="small review">${safe(e.review)}</p></details>` : ''}</div></article>`;
+}
+function renderLibrary() {
+  const k = kindInfo[currentKind], all = data.library.filter(x => x.kind === currentKind), q = $('libSearch').value.trim().toLowerCase();
+  const shown = q ? all.filter(e => [e.title, e.creator, e.genre].some(v => (v || '').toLowerCase().includes(q))) : all;
+  const labels = ['📌 ' + k.st[0], '▶ ' + k.st[1], '✓ Concluídos'];
+  $('libHeading').textContent = k.title;
+  $('libraryList').innerHTML = shown.length ? [0, 1, 2].map(s => {
+    const g = shown.filter(e => stageOf(e) === s).reverse();
+    return g.length ? `<section><h3>${labels[s]} <span class="muted small">(${g.length})</span></h3><div class="shelf">${g.map(bookCard).join('')}</div></section>` : '';
+  }).join('') : `<div class="empty">${q ? 'Nada encontrado.' : 'Sua estante está esperando por uma história. Use “Adicionar registro” para guardar o que você quer ler ou assistir.'}</div>`;
+  const rated = all.filter(e => e.rating != null);
+  $('libTotal').textContent = all.length;
+  $('libFav').textContent = all.filter(e => e.favorite).length;
+  $('libAvg').textContent = rated.length ? (rated.reduce((a, e) => a + e.rating, 0) / rated.length).toFixed(1) : '—';
+  $('libDone').textContent = all.filter(e => stageOf(e) === 2).length;
+}
+$('libraryTabs').onclick = e => {
+  const b = e.target.closest('[data-kind]'); if (!b) return;
+  currentKind = b.dataset.kind;
+  document.querySelectorAll('[data-kind]').forEach(x => x.classList.toggle('active', x === b)); renderLibrary();
+};
+$('libSearch').oninput = renderLibrary;
+$('libraryList').onchange = e => {
+  const id = e.target.dataset.status, it = id && data.library.find(x => x.id === id); if (!it) return;
+  if (e.target.value === 'Concluído' && (it.review || '').trim().length < MIN_REVIEW) {
+    openEntry(id, 'Concluído'); renderLibrary(); return toast('Para concluir, escreva sua resenha ♡');
+  }
+  it.status = e.target.value; commit(); renderLibrary();
+};
+
+function updateReviewCount() {
+  const n = $('entryReview').value.trim().length, need = $('entryStatus').value === 'Concluído';
+  $('reviewCount').textContent = need ? `${n.toLocaleString('pt-BR')} / ${MIN_REVIEW.toLocaleString('pt-BR')} caracteres (obrigatória para concluir)` : `${n.toLocaleString('pt-BR')} caracteres · opcional por enquanto`;
+  $('reviewCount').classList.toggle('ok', !need || n >= MIN_REVIEW);
+  $('saveLibraryEntry').disabled = need && n < MIN_REVIEW;
+}
+$('entryReview').oninput = updateReviewCount;
+$('entryStatus').onchange = updateReviewCount;
+
+function showCoverPreview() {
+  const src = pendingCover || coverOf($('entryCover').value);
+  $('coverPreview').innerHTML = src ? `<img src="${safe(src)}" referrerpolicy="no-referrer" alt="Prévia da capa" onerror="this.remove()">` : '';
+  $('removeCover').classList.toggle('hidden', !src);
+}
+$('entryCover').oninput = () => { pendingCover = ''; showCoverPreview(); };
+$('removeCover').onclick = () => { pendingCover = ''; $('entryCover').value = ''; showCoverPreview(); };
+$('entryCoverFile').onchange = e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const r = Math.min(1, 400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    pendingCover = c.toDataURL('image/jpeg', .8); $('entryCover').value = ''; showCoverPreview();
+  };
+  img.onerror = () => toast('Não consegui abrir essa imagem.');
+  img.src = url;
+};
+
+function openEntry(id, forceStatus) {
+  const e = id ? data.library.find(x => x.id === id) : null;
+  editingId = e ? e.id : null;
+  $('libraryForm').reset();
+  $('entryStatus').innerHTML = statuses(currentKind).map(x => `<option>${x}</option>`).join('');
+  $('modalTitle').textContent = (e ? 'Editar ' : 'Adicionar ') + { book: 'livro', movie: 'filme', series: 'série' }[currentKind];
+  $('entryDate').value = e ? e.date || '' : dateKey();
+  pendingCover = '';
+  if (e) {
+    $('entryTitle').value = e.title; $('entryCreator').value = e.creator || ''; $('entryGenre').value = e.genre || '';
+    $('entryStatus').value = e.status; $('entryRating').value = e.rating ?? ''; $('entryReview').value = e.review || '';
+    $('entryFavorite').checked = !!e.favorite;
+    if (e.cover && e.cover.startsWith('data:image/')) pendingCover = e.cover; else $('entryCover').value = e.cover || '';
+  }
+  if (forceStatus) $('entryStatus').value = forceStatus;
+  showCoverPreview(); updateReviewCount();
+  $('libraryModal').classList.add('show'); $('entryTitle').focus();
+}
+$('addLibrary').onclick = () => openEntry();
+$('libraryForm').onsubmit = e => {
+  e.preventDefault();
+  const review = $('entryReview').value.trim(), status = $('entryStatus').value, r = $('entryRating').value;
+  if (status === 'Concluído' && review.length < MIN_REVIEW) return toast('Para concluir, a resenha precisa ter pelo menos 1.500 caracteres.');
+  const old = editingId && data.library.find(x => x.id === editingId);
+  const entry = {
+    id: editingId || crypto.randomUUID(), kind: currentKind, title: $('entryTitle').value.trim(), creator: $('entryCreator').value.trim(),
+    genre: $('entryGenre').value.trim(), status, date: $('entryDate').value, rating: r === '' ? null : Math.min(10, Math.max(0, +r)),
+    cover: pendingCover || normUrl($('entryCover').value), review, favorite: $('entryFavorite').checked
+  };
+  if (old) data.library[data.library.indexOf(old)] = entry; else data.library.push(entry);
+  commit(); renderLibrary(); $('libraryModal').classList.remove('show'); toast('Guardado na sua biblioteca ♡');
+};
+
+/* ---------- redes sociais ---------- */
+$('socialFields').innerHTML = SOCIALS.map(([k, n]) => `<div class="field"><label for="soc_${k}">${n}</label><input id="soc_${k}" placeholder="${k === 'other' ? 'Link da rede' : 'https://' + k + '.com/seu-perfil'}"></div>`).join('');
+function renderSocial() {
+  SOCIALS.forEach(([k]) => $('soc_' + k).value = data.social[k] || '');
+  $('socialLinks').innerHTML = SOCIALS.filter(([k]) => normUrl(data.social[k] || '')).map(([k, n, ico]) => `<a class="social" target="_blank" rel="noopener noreferrer" href="${safe(normUrl(data.social[k]))}"><strong>${ico} ${n}</strong><div class="small muted">Abrir perfil ↗</div></a>`).join('') || '<div class="empty" style="grid-column:1/-1">Adicione seus perfis para criar atalhos.</div>';
+}
+$('saveSocial').onclick = () => {
+  let bad = 0;
+  SOCIALS.forEach(([k]) => { const raw = $('soc_' + k).value.trim(), url = normUrl(raw); if (raw && !url) bad++; data.social[k] = url; });
+  commit(); renderSocial(); toast(bad ? 'Alguns links eram inválidos e foram ignorados.' : 'Seus atalhos foram salvos ♡');
+};
+
+/* ---------- compras ---------- */
+function renderShopping() {
+  const total = data.shopping.filter(x => !x.done).reduce((a, x) => a + x.price, 0), p = data.budget ? total / data.budget * 100 : 0;
+  $('shopTotal').textContent = money(total);
+  $('budgetBar').style.width = Math.min(100, p) + '%';
+  $('budgetText').textContent = !data.budget ? 'Defina um orçamento para acompanhar seus gastos.'
+    : total > data.budget ? `Passou do orçamento (${money(data.budget)}) em ${money(total - data.budget)}.`
+    : `Orçamento: ${money(data.budget)} · ${Math.round(p)}% utilizado · sobram ${money(data.budget - total)}`;
+  $('shopBudget').value = data.budget || '';
+  $('shopList').innerHTML = data.shopping.map((x, i) => `<div class="item ${x.done ? 'done' : ''}"><label class="checkline"><input type="checkbox" data-toggle="${i}" ${x.done ? 'checked' : ''}><span>${safe(x.name)}<small>${safe(x.category)} · ${money(x.price)}</small></span></label><button class="btn x" data-act="delShop" data-i="${i}" aria-label="Remover">×</button></div>`).join('') || '<div class="empty">Sua lista está vazia por enquanto.</div>';
+}
+$('addShop').onclick = () => {
+  const name = $('shopName').value.trim(); if (!name) return toast('Digite o nome do item.');
+  data.shopping.push({ name, category: $('shopCategory').value, price: Math.max(0, +$('shopPrice').value || 0), done: false });
+  $('shopName').value = $('shopPrice').value = ''; commit(); renderShopping(); $('shopName').focus();
+};
+$('shopName').onkeydown = $('shopPrice').onkeydown = e => { if (e.key === 'Enter') $('addShop').click(); };
+$('saveBudget').onclick = () => { data.budget = Math.max(0, +$('shopBudget').value || 0); commit(); renderShopping(); toast('Orçamento salvo ♡'); };
+$('clearBought').onclick = () => { data.shopping = data.shopping.filter(x => !x.done); commit(); renderShopping(); };
+$('shopList').onchange = e => { const i = e.target.dataset.toggle; if (i !== undefined) { data.shopping[+i].done = e.target.checked; commit(); renderShopping(); } };
+ /* ---------- backup ---------- */
+$('exportData').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+  a.download = `meu-cantinho-${dateKey()}.json`; a.click(); URL.revokeObjectURL(a.href);
+};
+$('importDataBtn').onclick = () => $('importData').click();
+$('importData').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const obj = JSON.parse(await f.text());
+    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw 0;
+    if (!confirm('Importar vai substituir os dados atuais. Continuar?')) return;
+    if (!signedInUser) throw new Error('Faça login antes de importar um backup.');
+    data = { ...defaults(), ...obj, timer: { ...defaults().timer, ...(obj.timer || {}) } };
+    save(); renderAll(); toast('Backup importado ♡');
+  } catch { toast('Não foi possível importar esse arquivo.'); }
+};
+$('resetData').onclick = () => {
+  if (confirm('Apagar TODOS os seus dados deste navegador? Isso não pode ser desfeito.') && confirm('Tem certeza mesmo? Exporte um backup antes se quiser guardar.')) {
+    data = defaults(); save(); renderAll(); toast('Dados apagados.');
+  }
+};
+
+/* ---------- ações de clique (delegação) ---------- */
+const actions = {
+  go: b => go(b.dataset.page),
+  closeModal: () => $('libraryModal').classList.remove('show'),
+  delSub: b => { data.subjects.splice(+b.dataset.i, 1); commit(); renderSubjects(); },
+  delSession: b => { data.sessions = data.sessions.filter(s => s.id !== b.dataset.id); commit(); renderHistory(); },
+  delDream: b => { data.dreams.splice(+b.dataset.i, 1); commit(); renderDiary(); },
+  delPhoto: b => { data.photos.splice(+b.dataset.i, 1); commit(); renderDiary(); },
+  delDiary: b => { if (confirm('Excluir este registro do diário?')) { data.diary.splice(+b.dataset.i, 1); commit(); renderDiary(); } },
+  delShop: b => { data.shopping.splice(+b.dataset.i, 1); commit(); renderShopping(); },
+  editEntry: b => openEntry(b.dataset.id),
+  favEntry: b => { const e = data.library.find(x => x.id === b.dataset.id); if (e) { e.favorite = !e.favorite; commit(); renderLibrary(); } },
+  delEntry: b => { if (confirm('Excluir este registro?')) { data.library = data.library.filter(x => x.id !== b.dataset.id); commit(); renderLibrary(); } }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (b) actions[b.dataset.act]?.(b);
+  if (e.target === $('libraryModal')) actions.closeModal();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') actions.closeModal(); });
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+addEventListener('storage', e => {
+  if (signedInUser && e.key === userDataKey()) {
+    data = readStoredData(e.key);
+    renderAll();
+  }
+});
+
+
+/* ---------- integrações: Supabase e Spotify ---------- */
+function readSupabaseConfig() {
+  return { url: $('supabaseUrl').value.trim(), key: $('supabaseKey').value.trim() };
+}
+function saveSupabaseConfig() {
+  const cfg = readSupabaseConfig();
+  localStorage.setItem('meuCantinho.supabase', JSON.stringify(cfg));
+  return cfg;
+}
+function createSupabaseClient() {
+  const cfg = readSupabaseConfig();
+  if (!cfg.url || !cfg.key) throw new Error('Informe a URL e a chave pública do Supabase.');
+  if (!window.supabase) throw new Error('A biblioteca Supabase não carregou. Verifique sua internet.');
+  if (supabaseClient) return supabaseClient;
+  // sessionStorage mantém o login durante recargas, mas encerra a sessão ao fechar a aba.
+  supabaseClient = window.supabase.createClient(cfg.url, cfg.key, {
+    auth: {
+      storage: window.sessionStorage,
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  });
+  return supabaseClient;
+}
+function lockApp(message = '') {
+  document.body.classList.remove('authenticated');
+  $('authModal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  if (message) $('authMessage').textContent = message;
+  $('authBtn').textContent = 'Entrar';
+}
+function unlockApp() {
+  document.body.classList.add('authenticated');
+  $('authModal').classList.remove('show');
+  document.body.style.overflow = '';
+  $('authBtn').textContent = 'Sair';
+}
+async function syncFromCloud(user) {
+  signedInUser = user;
+  loadForUser(user.id);
+  setAccountStatus('Buscando seus dados na nuvem...');
+  try {
+    const { data: row, error } = await supabaseClient
+      .from('user_data').select('payload, updated_at').eq('user_id', user.id).maybeSingle();
+    if (error) throw error;
+
+    if (row && row.payload && typeof row.payload === 'object') {
+      const localStamp = Date.parse(localStorage.getItem(userDataKey(user.id) + '.updatedAt') || '') || 0;
+      const cloudStamp = Date.parse(row.updated_at || '') || 0;
+      if (localStamp > cloudStamp) {
+        // O backup local é mais recente (por exemplo, uma sessão salva sem internet).
+        const { error: localSyncError } = await supabaseClient.from('user_data').upsert({
+          user_id: user.id, payload: data, updated_at: new Date(localStamp).toISOString()
+        }, { onConflict: 'user_id' });
+        if (localSyncError) throw localSyncError;
+        setAccountStatus('Backup local mais recente enviado para a nuvem ♡');
+      } else {
+        applyingCloudData = true;
+        data = { ...defaults(), ...row.payload, timer: { ...defaults().timer, ...(row.payload.timer || {}) } };
+        saveLocal(row.updated_at || new Date().toISOString());
+        applyingCloudData = false;
+        setAccountStatus('Conta conectada. Seus dados foram carregados e estão sincronizados ♡');
+      }
+      renderAll();
+    } else {
+      // Primeiro acesso desta conta: aproveita o backup local isolado dela.
+      saveLocal();
+      const { error: insertError } = await supabaseClient.from('user_data').upsert({
+        user_id: user.id, payload: data, updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id' });
+      if (insertError) throw insertError;
+      setAccountStatus('Conta conectada. Seus dados foram salvos na nuvem ♡');
+    }
+    renderAll();
+    return true;
+  } catch (err) {
+    applyingCloudData = false;
+    // Mesmo sem internet, o backup local da conta continua acessível.
+    saveLocal();
+    renderAll();
+    setAccountStatus('Login realizado; sincronização indisponível: ' + (err.message || 'verifique user_data e as políticas RLS.'));
+    return false;
+  }
+}
+async function initializeSupabase() {
+  try {
+    let cfg = {};
+    try { cfg = JSON.parse(localStorage.getItem('meuCantinho.supabase') || '{}'); } catch {}
+    cfg.url = cfg.url || DEFAULT_SUPABASE_URL;
+    cfg.key = cfg.key || DEFAULT_SUPABASE_KEY;
+    $('supabaseUrl').value = cfg.url;
+    $('supabaseKey').value = cfg.key;
+    createSupabaseClient();
+
+    supabaseClient.auth.onAuthStateChange((event) => {
+      if (event === 'SIGNED_OUT') {
+        signedInUser = null;
+        data = defaults();
+        renderAll();
+        lockApp('Você saiu da sua conta. Entre novamente para acessar seu cantinho.');
+      }
+      if (event === 'PASSWORD_RECOVERY') {
+        lockApp('Digite sua nova senha e clique em “Salvar minha nova senha”. ♡');
+      }
+    });
+
+    const { data: sessionData, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (sessionData.session?.user) {
+      await syncFromCloud(sessionData.session.user);
+      unlockApp();
+    } else {
+      signedInUser = null;
+      data = defaults();
+      renderAll();
+      lockApp();
+    }
+  } catch (err) {
+    signedInUser = null;
+    lockApp('Não foi possível iniciar o login: ' + (err.message || 'verifique a conexão.'));
+    setAccountStatus('Supabase: ' + (err.message || 'não foi possível iniciar.'));
+  }
+}
+$('saveSupabase').onclick = () => {
+  try {
+    saveSupabaseConfig();
+    supabaseClient = null;
+    createSupabaseClient();
+    setAccountStatus('Configuração salva. Entre com seu e-mail e senha ♡');
+    toast('Configuração guardada ♡');
+  } catch (err) { setAccountStatus(err.message); }
+};
+$('connectSupabase').onclick = async () => {
+  try {
+    saveSupabaseConfig();
+    supabaseClient = null;
+    createSupabaseClient();
+    const { data: sessionData, error } = await supabaseClient.auth.getSession();
+    if (error) throw error;
+    if (sessionData.session?.user) {
+      await syncFromCloud(sessionData.session.user);
+      unlockApp();
+    } else setAccountStatus('Conexão realizada. Entre com seu e-mail e senha.');
+    toast('Conexão com Supabase testada ♡');
+  } catch (err) { setAccountStatus('Não foi possível conectar: ' + (err.message || 'verifique URL e chave.')); }
+};
+$('authBtn').onclick = async () => {
+  if (!signedInUser) return lockApp();
+  if (!confirm('Deseja sair do Meu Cantinho?')) return;
+  try {
+    await supabaseClient.auth.signOut();
+  } catch (err) {
+    setAccountStatus('Não foi possível sair: ' + (err.message || 'tente novamente.'));
+  }
+};
+function ensureAuthClient() {
+  if (!supabaseClient) {
+    saveSupabaseConfig();
+    createSupabaseClient();
+  }
+}
+$('signInPassword').onclick = async () => {
+  const button = $('signInPassword');
+  button.disabled = true;
+  try {
+    ensureAuthClient();
+    const email = $('authEmail').value.trim();
+    const password = $('authPassword').value;
+    if (!email || !password) {
+      $('authMessage').textContent = 'Informe seu e-mail e sua senha.';
+      return;
+    }
+    const { data: result, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    await syncFromCloud(result.user);
+    unlockApp();
+    $('authPassword').value = '';
+    toast('Login realizado com sucesso! ♡');
+  } catch (err) {
+    $('authMessage').textContent = err.message || 'Não foi possível entrar.';
+  } finally {
+    button.disabled = false;
+  }
+};
+$('signUpPassword').onclick = async () => {
+  try {
+    ensureAuthClient();
+    const email = $('authEmail').value.trim();
+    const password = $('authPassword').value;
+    if (!email || !password) {
+      $('authMessage').textContent = 'Informe e-mail e senha.';
+      return;
+    }
+    if (password.length < 8) {
+      $('authMessage').textContent = 'A senha precisa ter pelo menos 8 caracteres.';
+      return;
+    }
+    const { data: result, error } = await supabaseClient.auth.signUp({ email, password });
+    if (error) throw error;
+    if (result.session && result.user) {
+      await syncFromCloud(result.user);
+      unlockApp();
+      $('authMessage').textContent = 'Conta criada e conectada! ♡';
+    } else {
+      $('authMessage').textContent = 'Conta criada. Se a confirmação de cadastro estiver ativada no Supabase, confirme o e-mail uma única vez e depois entre normalmente com sua senha.';
+    }
+  } catch (err) {
+    $('authMessage').textContent = err.message || 'Não foi possível criar a conta.';
+  }
+};
+$('setPassword').onclick = async () => {
+  try {
+    ensureAuthClient();
+    const password = $('authPassword').value;
+    if (password.length < 8) {
+      $('authMessage').textContent = 'Digite uma senha com pelo menos 8 caracteres.';
+      return;
+    }
+    const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) {
+      $('authMessage').textContent = 'Primeiro solicite a recuperação de senha pelo botão abaixo.';
+      return;
+    }
+    const { error } = await supabaseClient.auth.updateUser({ password });
+    if (error) throw error;
+    $('authMessage').textContent = 'Sua senha foi definida! ♡';
+    const { data: currentSession } = await supabaseClient.auth.getSession();
+    if (currentSession.session?.user) {
+      await syncFromCloud(currentSession.session.user);
+      unlockApp();
+    }
+  } catch (err) {
+    $('authMessage').textContent = err.message || 'Não foi possível salvar a senha.';
+  }
+};
+$('resetPassword').onclick = async () => {
+  try {
+    ensureAuthClient();
+    const email = $('authEmail').value.trim();
+    if (!email) {
+      $('authMessage').textContent = 'Informe seu e-mail.';
+      return;
+    }
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: location.href.split('#')[0]
+    });
+    if (error) throw error;
+    $('authMessage').textContent = 'Enviamos um link para seu e-mail. Abra-o para definir sua senha.';
+  } catch (err) {
+    $('authMessage').textContent = err.message || 'Não foi possível enviar o link.';
+  }
+};
+$('spotifyConnect').onclick = () => toast('A conexão Spotify ainda precisa de configuração OAuth no Spotify for Developers.');
+try {
+  const cfg = JSON.parse(localStorage.getItem('meuCantinho.supabase') || '{}');
+  $('supabaseUrl').value = cfg.url || DEFAULT_SUPABASE_URL;
+  $('supabaseKey').value = cfg.key || DEFAULT_SUPABASE_KEY;
+} catch {
+  $('supabaseUrl').value = DEFAULT_SUPABASE_URL;
+  $('supabaseKey').value = DEFAULT_SUPABASE_KEY;
+}
+
+/* ---------- inicialização ---------- */
+function renderAll() {
+  renderHome(); renderSubjects(); renderHistory(); renderDiary(); renderLibrary(); renderShopping(); renderSocial(); renderTimer();
+  $('dailyGoal').value = data.dailyGoal; $('weeklyGoal').value = data.weeklyGoal; applyTheme();
+}
+data = defaults();
+const now = new Date();
+$('todayLabel').textContent = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+$('homeDate').textContent = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+renderAll(); go(location.hash.slice(1));
+lockApp();
+initializeSupabase();
+setInterval(() => {
+  tick();
+  // Persiste o tempo acumulado periodicamente sem interromper o cronômetro.
+  if (data.timer.running && Date.now() - (window.__lastTimerCheckpoint || 0) >= 5000) {
+    window.__lastTimerCheckpoint = Date.now();
+    checkpointTimer(false);
+  }
+}, 500);
+addEventListener('pagehide', () => {
+  // Ao sair/recarregar, guarda o tempo e deixa a sessão pausada para não contar
+  // o período em que a página ficou fechada.
+  checkpointTimer(true);
+  if (signedInUser) {
+    try { saveLocal(); } catch {}
+  }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') checkpointTimer(false);
+});
+</script>
+</body>
+</html>
