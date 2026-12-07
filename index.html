@@ -273,12 +273,33 @@ hr{border:0;border-top:1px solid var(--line);margin:18px 0}
   <div class="row"><span class="small muted">A resenha só é obrigatória ao marcar como concluído.</span><button class="btn primary" id="saveLibraryEntry" type="submit" disabled>Salvar na biblioteca</button></div></form>
 </div></div>
 
+
 <div class="modalback" id="authModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-  <div class="row"><h2 id="authTitle" style="margin:0">Sua conta privada ♡</h2><button class="btn x" id="closeAuth" aria-label="Fechar">✕</button></div>
-  <p class="muted small">Entre com seu e-mail para acessar seus registros e sincronizá-los entre dispositivos.</p>
-  <div class="field"><label for="authEmail">Seu e-mail</label><input id="authEmail" type="email" placeholder="voce@email.com"></div>
-  <button class="btn primary" id="sendMagicLink">Enviar link de acesso</button><p class="small muted" id="authMessage"></p>
+  <div class="row">
+    <h2 id="authTitle" style="margin:0">Sua conta privada ♡</h2>
+    <button class="btn x" id="closeAuth" aria-label="Fechar">✕</button>
+  </div>
+
+  <p class="muted small">Entre com seu e-mail e senha para acessar seus registros.</p>
+
+  <div class="field">
+    <label for="authEmail">Seu e-mail</label>
+    <input id="authEmail" type="email" autocomplete="username" placeholder="voce@email.com">
+  </div>
+
+  <div class="field">
+    <label for="authPassword">Sua senha</label>
+    <input id="authPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+  </div>
+
+  <button class="btn primary" id="signInPassword">Entrar com senha</button>
+  <button class="btn" id="signUpPassword">Criar conta</button>
+  <button class="btn soft" id="resetPassword">Esqueci / preciso criar minha senha</button>
+  <button class="btn" id="setPassword">Salvar minha nova senha</button>
+
+  <p class="small muted" id="authMessage">Se você já tinha uma conta, use o mesmo e-mail e clique em “Esqueci / preciso criar minha senha”. ♡</p>
 </div></div>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -732,10 +753,22 @@ async function initializeSupabase() {
     const { data: sessionData, error } = await supabaseClient.auth.getSession();
     if (error) throw error;
     if (sessionData.session?.user) await syncFromCloud(sessionData.session.user);
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      if (session?.user) setTimeout(() => syncFromCloud(session.user), 0);
-      else { signedInUser = null; setAccountStatus('Você não está conectada. Seus dados permanecem neste navegador.'); }
-    });
+    
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    $('authModal').classList.add('show');
+    $('authMessage').textContent =
+      'Digite sua nova senha e clique em “Salvar minha nova senha”. ♡';
+  }
+
+  if (session?.user) {
+    setTimeout(() => syncFromCloud(session.user), 0);
+  } else {
+    signedInUser = null;
+    setAccountStatus('Você não está conectada. Seus dados permanecem neste navegador.');
+  }
+});
+
   } catch (err) { setAccountStatus('Supabase: ' + (err.message || 'não foi possível iniciar.')); }
 }
 $('saveSupabase').onclick = () => {
@@ -754,22 +787,124 @@ $('connectSupabase').onclick = async () => {
 };
 $('authBtn').onclick = () => $('authModal').classList.add('show');
 $('closeAuth').onclick = () => $('authModal').classList.remove('show');
-$('sendMagicLink').onclick = async () => {
+
+function ensureAuthClient() {
+  if (!supabaseClient) {
+    saveSupabaseConfig();
+    createSupabaseClient();
+  }
+}
+
+$('signInPassword').onclick = async () => {
   try {
-    if (!supabaseClient) { saveSupabaseConfig(); createSupabaseClient(); }
+    ensureAuthClient();
     const email = $('authEmail').value.trim();
-    if (!email) { $('authMessage').textContent = 'Informe seu e-mail.'; return; }
-    $('sendMagicLink').disabled = true;
-    const { error } = await supabaseClient.auth.signInWithOtp({
+    const password = $('authPassword').value;
+
+    if (!email || !password) {
+      $('authMessage').textContent = 'Informe seu e-mail e sua senha.';
+      return;
+    }
+
+    const { data: result, error } =
+      await supabaseClient.auth.signInWithPassword({ email, password });
+
+    if (error) throw error;
+    await syncFromCloud(result.user);
+    $('authMessage').textContent = 'Login realizado com sucesso! ♡';
+  } catch (err) {
+    $('authMessage').textContent = err.message;
+  }
+};
+
+$('signUpPassword').onclick = async () => {
+  try {
+    ensureAuthClient();
+    const email = $('authEmail').value.trim();
+    const password = $('authPassword').value;
+
+    if (!email || !password) {
+      $('authMessage').textContent = 'Informe e-mail e senha.';
+      return;
+    }
+    if (password.length < 8) {
+      $('authMessage').textContent = 'A senha precisa ter pelo menos 8 caracteres.';
+      return;
+    }
+
+    const { data: result, error } = await supabaseClient.auth.signUp({
       email,
+      password,
       options: { emailRedirectTo: location.href.split('#')[0] }
     });
-    $('authMessage').textContent = error
-      ? error.message
-      : 'Link enviado! Abra seu e-mail neste dispositivo para confirmar o acesso. ♡';
-  } catch (err) { $('authMessage').textContent = err.message || 'Não foi possível enviar o link.'; }
-  finally { $('sendMagicLink').disabled = false; }
+
+    if (error) throw error;
+
+    if (result.session && result.user) {
+      await syncFromCloud(result.user);
+      $('authMessage').textContent = 'Conta criada e conectada! ♡';
+    } else {
+      $('authMessage').textContent =
+        'Confira seu e-mail uma vez para confirmar a conta. Depois, entre com sua senha.';
+    }
+  } catch (err) {
+    $('authMessage').textContent = err.message;
+  }
 };
+
+$('setPassword').onclick = async () => {
+  try {
+    ensureAuthClient();
+    const password = $('authPassword').value;
+
+    if (password.length < 8) {
+      $('authMessage').textContent = 'Digite uma senha com pelo menos 8 caracteres.';
+      return;
+    }
+
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+    if (!sessionData.session) {
+      $('authMessage').textContent =
+        'Primeiro solicite a recuperação de senha pelo botão abaixo.';
+      return;
+    }
+
+    const { error } = await supabaseClient.auth.updateUser({ password });
+    if (error) throw error;
+
+    $('authMessage').textContent =
+      'Sua senha foi definida! Agora você poderá entrar com e-mail e senha. ♡';
+  } catch (err) {
+    $('authMessage').textContent = err.message;
+  }
+};
+
+$('resetPassword').onclick = async () => {
+  try {
+    ensureAuthClient();
+    const email = $('authEmail').value.trim();
+
+    if (!email) {
+      $('authMessage').textContent = 'Informe seu e-mail.';
+      return;
+    }
+
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: location.href.split('#')[0]
+    });
+
+    if (error) throw error;
+
+    $('authMessage').textContent =
+      'Enviamos um link para seu e-mail. Abra-o uma vez para definir sua senha.';
+  } catch (err) {
+    $('authMessage').textContent = err.message;
+  }
+};
+
 $('spotifyConnect').onclick = () => toast('A conexão Spotify ainda precisa de configuração OAuth no Spotify for Developers.');
 try {
   const cfg = JSON.parse(localStorage.getItem('meuCantinho.supabase') || '{}');
